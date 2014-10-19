@@ -1,7 +1,13 @@
 # Table of Contents
 
+- [File format specification](#spec)
 - [Setting up](#settingUp)
 - [Making and Contributing Changes](#makingChanges)
+
+<a name="spec"></a>
+# File Format Specification
+
+[View here](File Format Specification)
 
 <a name="settingUp"></a>
 # Setting up
