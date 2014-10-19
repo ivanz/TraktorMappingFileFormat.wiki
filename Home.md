@@ -3,7 +3,8 @@
 - [File format specification](#spec)
 - [Setting up](#settingUp)
 - [Making and Contributing Changes](#makingChanges)
-
+- [Contact Details](#contact)
+- 
 <a name="spec"></a>
 # File Format Specification
 
@@ -75,3 +76,8 @@ Using File Compare within 010 Editor is a great way to find out how a change in 
 [[images/010-editor/file-compare-1.png]]
 
 [[images/010-editor/file-compare-2.png]]
+
+<a name="contact"></a>
+# Contact Details
+
+My name is Ivan Zlatev and you can contact me at: ivan AT ivanz.com
