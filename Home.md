@@ -8,7 +8,7 @@
 
 In order to be able to browse the Traktor .tsi file like on the screenshot below and contribute back to this project you need to follow a couple of simple steps.
 
-![](images/010-editor/tsi-structure-preview.png)
+[[images/010-editor/tsi-structure-preview.png]]
 
 ## Step 1: Install the 010 Editor by SweetScape
 
