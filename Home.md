@@ -29,15 +29,15 @@ In the [Tools folder](https://github.com/ivanz/TraktorMappingFileFormat/tree/mas
 2. Open a .tsi file. (For example one of those under "Samples" or export one from Traktor Pro)
 3. Run the *Extract TSI Mapping.1sc* script. It may take a couple of seconds to finish. Once done a new tab will automatically open _Untitled1_
 
- ![](images/010-editor/run-script.png)
+ [[images/010-editor/run-script.png]]
 
 4. Apply the data structure template (*TSI Mapping Template.bt*)
 
- ![](images/010-editor/run-template.png)
+ [[images/010-editor/run-template.png]]
 
 5. Use the newly opened **Template Results** panel in the bottom to explore:
 
- ![](images/010-editor/tsi-structure-preview-2.png)
+ [[images/010-editor/tsi-structure-preview-2.png]]
 
 
 ----------
@@ -66,6 +66,6 @@ Simply edit the template, save and re-run it.
 
 Using File Compare within 010 Editor is a great way to find out how a change in Traktor propagates to the .tsi file. Create a before and after .tsi files and compare the outputs (after doing the described in Step 3: Process a .tsi file from the Setting up guide above) to figure out what is what:
 
-![](images/010-editor/file-compare-1.png)
+[[images/010-editor/file-compare-1.png]]
 
-![](images/010-editor/file-compare-2.png)
+[[images/010-editor/file-compare-2.png]]
