@@ -4,11 +4,11 @@
 - [Setting up](#settingUp)
 - [Making and Contributing Changes](#makingChanges)
 - [Contact Details](#contact)
-- 
+
 <a name="spec"></a>
 # File Format Specification
 
-[View here](File Format Specification)
+**[VIEW THE FULL FILE SPECIFICATION HERE](FILE FORMAT SPECIFICATION)**
 
 <a name="settingUp"></a>
 # Setting up
