@@ -324,7 +324,7 @@ This is the only place where the convention of having a different parent contain
 typedef struct MidiNoteBindingList {
     FrameHeader Header; // DCBM id
     int NumberOfBindings;
-    MidiNoteBinding Entries[NumberOfBindings] <optimize=false>;
+    MidiNoteBinding Bindings[NumberOfBindings] <optimize=false>;
 };
 
 typedef struct MidiNoteBinding {
