@@ -155,7 +155,7 @@ typedef struct DeviceType {
 
 Example device type is "Generic MIDI" or "Kontrol S4" and this directly corresponds to the list in the Traktor preferences:
 
-[[images/file-specs/device-type.png]]
+[[images/file-spec/device-type.png]]
 
 ### Data
 
