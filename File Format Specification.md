@@ -12,6 +12,10 @@ There is no reference implementation, yet...
 
 # File Structure Overview
 
+## Warning
+
+It's best to read those side by side with the actual data when using the guide from the [Setting up guide](Home).
+
 ## Structure definitions
 
 Make sure to check out the [Setting up guide](Home) to understand how to use those:
@@ -217,7 +221,7 @@ typedef struct MappingFileComment {
 
 ### Device Port
 
-This is simply the name of the "In-Port" and "Out-Port" in the Traktor Controller Editor screen,.
+This is simply the name of the "In-Port" and "Out-Port" in the Traktor Controller Manager screen,.
 
 ```C
 typedef struct DevicePorts {
@@ -253,24 +257,172 @@ It is unknown at this point what the meaning of this Frame is, but it seems to a
 
 There are three elements involved in a mapping:
 
-* The device in and out capabilities midi definition
-* The mapping options such as type of control (button/encode/fader/LED), sensitivity, invert, etc - basically the things you see when you click on a mapping in the Controller Editor
-* The binding 
+* Static definition of signals (midi notes/commands) can the device send and receive
+* Traktor command and parameters What (e.g. Button vs Encoder or *Direct* vs *Inc* or Invert yes/no)
+* Which MIDI note/signal should trigger the Traktor command
 
 
 ### Device Capabilities/MIDI Definitions
 
-### The MIDI Binding
+When you pick a device in the Controller Manager - Traktor uses a template. For example when you pick a "Generic Midi" device it will come with a list of *In* and *Out* midi notes/commands support such as `Ch01.Note.C1`. In the Controller Manager you will then associate one of those (or use *Learn*) to a Traktor command.
 
-## Various Enums
+The definition of the list for a device looks like this:
 
 ```C
+typedef struct MidiDefinitionsContainer {
+    FrameHeader Header; // DDDC
+    MidiInDefinitions In;
+    MidiOutDefinitions Out;
+};
 
+typedef struct MidiOutDefinitions {
+    FrameHeader Header; // DDCO
+    int NumberOfEntries;
+    MidiDefinition Definitions[NumberOfEntries] <optimize=false>;
+};
+
+typedef struct MidiInDefinitions {
+    FrameHeader Header; // DDCI
+    int NumberOfEntries;
+    MidiDefinition Definitions[NumberOfEntries] <optimize=false>;
+};
+```
+
+And the actual Midi note definition looks like below. Note that although this definition is static - it is not read-only. For example if one changes the Encoder Type in the Controller Manager - it will update the definition.
+
+It appears that the string defining the name of the note is used as the unique Identifier of the definition.
+
+```C
+typedef struct MidiDefinition {
+    FrameHeader Header; // DCDT
+    int MidiNoteLength;
+    wchar_t MidiNote[MidiNoteLength];
+    DWORD Unknown1;
+    DWORD Unknown2;
+    float Velocity;
+    // Updated by Traktor Pro UI when changed
+    MidiEncoderMode EncoderMode;
+    DWORD Unknown5;
+};
 
 enum <int> MidiEncoderMode {
     _3Fh_41h = 0,
     _7Fh_01h = 1,
 };
+
+```
+### Binding between Mapping and MIDI note/command
+
+As can be seen in the `DeviceData` definition - each device contains a list of used midi notes (which are later connected to the Traktor action mapping)
+
+Each of those bindings contains the name of the midi note/command (same as in the MIDI capabilities definition) and a unique identifier (`Id`)
+
+This is the only place where the convention of having a different parent container for the array elements is broken and both the container and children share the same frame type id `DCBM`. However the first occurance of `DCBM` is the frame that contains the number of elements to follow:
+
+```C
+
+typedef struct MidiNoteBindingList {
+    FrameHeader Header; // DCBM id
+    int NumberOfBindings;
+    MidiNoteBinding Entries[NumberOfBindings] <optimize=false>;
+};
+
+typedef struct MidiNoteBinding {
+    FrameHeader Header; // DCBM id
+    int Id;
+    int MidiNoteLength;
+    wchar_t MidiNote[MidiNoteLength];
+};
+```
+
+### Mapping
+
+A device contains a list of mappings:
+
+```C
+typedef struct MappingsContainer {
+    FrameHeader Header; // DDCB
+    MappingsList Mappings;
+};
+
+typedef struct MappingsList {
+    FrameHeader Header; // CMAS
+    int NumberOfMappings;
+    Mapping Mappings[NumberOfMappings] <optimize=false>;
+};
+```
+
+A mapping is composed of:
+
+* The Traktor command it should trigger.
+* Which midi binding should trigger the command
+* Settings
+
+Every command in Traktor (e.g. *Cue*) has a unique corresponding  number (e.g. `50`) and this is what is stored in `TraktorControlId` 
+
+The `MidiNoteBindingId` is the midi binding identifier from above.
+
+
+```C
+typedef struct Mapping {
+    FrameHeader Header; // CMAI
+    int MidiNoteBindingId;
+    // Seems to always be 0x00000000
+    DWORD Unknown1;
+    // Basically what UI Control this mapping is for
+    int TraktorControlId;
+    MappingSettings Settings;
+};
+```
+ 
+The mapping settings pretty much correspond to what you see on the Controller Manager screen in Traktor. Some comments inline.
+
+```C
+typedef struct MappingSettings {
+    FrameHeader Header; // CMAD
+    // Seems to be always a constant 4
+    DWORD Unknown1;
+    MappingControllerType ControllerType;
+    MappingInteractionMode InteractionMode;
+    MappingTargetDeck Deck;
+    int AutoRepeat;
+    int Invert;
+    int SoftTakeover;
+    // 1% in the Traktor UI corresponds to 0.5f
+    // Traktor sets this to 300% / 15f when 
+    // in Interaction mode is Direct
+    float RotarySensitivity;
+    float RotaryAcceleration;
+    DWORD Unknown10;
+    DWORD Unknown11;
+    float SetValueTo;
+    int CommentLength;
+    wchar_t Comment[CommentLength];
+    // Traktor Control Id
+    DWORD ModifierOneId;
+    DWORD Unknown15;
+    DWORD ModifierOneValue;
+    DWORD ModifierTwoId;
+    DWORD Unknown18;
+    DWORD ModifierTwoValue;
+    DWORD Unknown20;
+    float LedMinControllerRange;
+    DWORD Unknown22;
+    float LedMaxControllerRange;
+    int LedMinMidiRange;
+    int LedMaxMidiRange;
+    int LedInvert;
+    int LedBlend;
+    DWORD Unknown29;
+    // this field is actually a float under the hood
+    MappingResolution Resolution;
+    DWORD Unknown30;
+};
+```
+
+Various enums used in the mapping settings:
+
+```C
 
 enum <int> MappingTargetDeck { 
     DeviceTargetDeck = -1,
