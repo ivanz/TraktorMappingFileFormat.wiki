@@ -377,6 +377,8 @@ typedef struct Mapping {
  
 The mapping settings pretty much correspond to what you see on the Controller Manager screen in Traktor. Some comments inline.
 
+Checkboxes in the Controller Manager are `int` here and `0` is `false` / `1` is `true`.
+
 ```C
 typedef struct MappingSettings {
     FrameHeader Header; // CMAD
