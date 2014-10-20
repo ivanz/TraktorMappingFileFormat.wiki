@@ -9,6 +9,8 @@
 
 Documentation for the reverse-engineered .tsi file format used by Native Instrument's Traktor Pro 2.x for storing Controller Mappings.
 
+This should enable the implementation of third-party controller mapping editors.
+
 <a name="spec"></a>
 # File Format Specification
 
