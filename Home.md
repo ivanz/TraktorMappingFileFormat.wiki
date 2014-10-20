@@ -5,6 +5,10 @@
 - [Making and Contributing Changes](#makingChanges)
 - [Contact Details](#contact)
 
+# What is this?
+
+Documentation for the reverse-engineered .tsi file format used by Native Instrument's Traktor Pro 2.x for storing Controller Mappings.
+
 <a name="spec"></a>
 # File Format Specification
 
