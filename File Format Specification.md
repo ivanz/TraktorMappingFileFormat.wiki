@@ -163,7 +163,7 @@ Example device type is "Generic MIDI" or "Kontrol S4" and this directly correspo
 typedef struct DeviceData
 {
     FrameHeader Header; // DDAT
-    DeviceTragetInfo Target;
+    DeviceTargetInfo Target;
     VersionInfo Version;
     MappingFileComment Comment;
     DevicePorts Ports;
@@ -178,7 +178,7 @@ typedef struct DeviceData
 
 A new frame that contains an enum value:
 ```C
-typedef struct DeviceTragetInfo {
+typedef struct DeviceTargetInfo {
     FrameHeader Header; // DDIF
     DeviceTarget Target;
 };
