@@ -342,7 +342,7 @@ A device contains a list of mappings:
 ```C
 typedef struct MappingsContainer {
     FrameHeader Header; // DDCB
-    MappingsList Mappings;
+    MappingsList List;
 };
 
 typedef struct MappingsList {
