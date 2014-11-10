@@ -45,7 +45,7 @@ At a high level the binary part of the .tsi file is a list of ID3v2-like frames 
 
 ```C
 typedef struct Frame {
-	char[4] Identifier;
+    char[4] Identifier;
     int Size;
     char[] Data;
 };
@@ -79,11 +79,17 @@ All strings within the file are stored as 2-bytes per character non-null termina
 0020h: 00 00 00 0C 00 47 00 65 00 6E 00 65 00 72 00 69  .....G.e.n.e.r.i 
 0030h: 00 63 00 20 00 4D 00 49 00 44 00 49              .c. .M.I.D.I
 ```
+### Data Types Used Below
+
+* int: 4 bytes (big endian)
+* char: 1 byte
+* DWORD:4 bytes
+* float: 4 bytes (big endian)
+* wchar_t: 2 bytes
 
 ### Frames
 
 As mentioned above data is encapsulated in Frames/Blocks of data each with the following header:
-
 
 ```C
 typedef struct FrameHeader {
