@@ -1,15 +1,23 @@
 # Table of Contents
 
+- [What is this?](#intro)
+- [Contributing](#contribute)
 - [File format specification](#spec)
 - [Setting up](#settingUp)
 - [Making and Contributing Changes](#makingChanges)
 - [Contact Details](#contact)
 
+<a name="intro"></a>
 # What is this?
 
 Documentation for the reverse-engineered .tsi file format used by Native Instrument's Traktor Pro 2.x for storing Controller Mappings.
 
 This should enable the implementation of third-party controller mapping editors.
+
+<a name="contribute"></a>
+# Contributing
+
+Feel free to (open an issue)[https://github.com/ivanz/TraktorMappingFileFormat/issues] with any documentation updates (here)[https://github.com/ivanz/TraktorMappingFileFormat/issues] or send a Pull Request.
 
 <a name="spec"></a>
 # File Format Specification
