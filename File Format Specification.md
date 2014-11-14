@@ -1,5 +1,7 @@
 # Version History
 
+* Version 1.1 (14 November 2014)
+ * Fix error where there was a Frame defined `DeviceType`, but in practice `Device` itself is a Frame that contains the `DeviceType` properties.
 * Version 1 (19 October 2014)
  * First write-up
  * File Structure complete
@@ -140,26 +142,19 @@ typedef struct DIOI {
 ## Device
 
 ### Definition
+
+Each device definition in the mapping has a name and a bunch of data associated with it (mappings, supported midi notes, etc).
+
 ```C
 typedef struct Device {
-    DeviceType Type;
+    FrameHeader Header; // DEVI
+    int NameLength;
+    wchar_t Name[NameLength];
     DeviceData Data;
 };
 ```
 
-### Type
-
-Each device definition in the mapping (in practice you export only one at a time from within Traktor, so there will be only one) contains information about it's type, which is just a string.
-
-```C
-typedef struct DeviceType {
-    FrameHeader Header; // DEVI
-    int NameLength;
-    wchar_t Name[NameLength];
-};
-```
-
-Example device type is "Generic MIDI" or "Kontrol S4" and this directly corresponds to the list in the Traktor preferences:
+Example device is "Generic MIDI" or "Kontrol S4" and this directly corresponds to the list in the Traktor preferences:
 
 [[images/file-spec/device-type.png]]
 
