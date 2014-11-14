@@ -2,6 +2,7 @@
 
 * Version 1.1 (14 November 2014)
  * Fix error where there was a Frame defined `DeviceType`, but in practice `Device` itself is a Frame that contains the `DeviceType` properties.
+ * Moved `MidiNoteBindingList` from `DeviceData` into `MappingsContainer`
 * Version 1 (19 October 2014)
  * First write-up
  * File Structure complete
@@ -170,7 +171,6 @@ typedef struct DeviceData
     DevicePorts Ports;
     MidiDefinitionsContainer MidiDefinitions;
     MappingsContainer Mappings;
-    MidiNoteBindingList MidiBindings;
     DVST Unknown;
 };
 ```
@@ -314,7 +314,7 @@ enum <int> MidiEncoderMode {
 ```
 ### Binding between Mapping and MIDI note/command
 
-As can be seen in the `DeviceData` definition - each device contains a list of used midi notes (which are later connected to the Traktor action mapping)
+Each device contains a list of used midi notes (which are later connected to the Traktor action mapping)
 
 Each of those bindings contains the name of the midi note/command (same as in the MIDI capabilities definition) and a unique identifier (`Id`)
 
@@ -344,6 +344,7 @@ A device contains a list of mappings:
 typedef struct MappingsContainer {
     FrameHeader Header; // DDCB
     MappingsList List;
+    MidiNoteBindingList MidiBindings;
 };
 
 typedef struct MappingsList {
