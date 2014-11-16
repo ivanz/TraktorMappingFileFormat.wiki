@@ -1,8 +1,8 @@
 # Contents
 
-[In](#in)
-[Out](#)
-[Modifiers](#)
+* [In](#in)
+* [Out](#)
+* [Modifiers](#)
 
 <a name="in"></a>
 # In
