@@ -2,5 +2,5 @@
 
 ```
 Ivan Zlatev <ivan AT ivanz.com>
-John <john AT developer.plus.com>
+John aka DJ Smex <john AT developer.plus.com>
 ```
