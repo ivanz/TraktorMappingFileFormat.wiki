@@ -1,5 +1,7 @@
 # Version History
 
+* Version 1.2 (18 November 2014)
+ * More unknowns reverse-engineered. Refer to commit log for details.
 * Version 1.1 (14 November 2014)
  * Fix error where there was a Frame defined `DeviceType`, but in practice `Device` itself is a Frame that contains the `DeviceType` properties.
  * Moved `MidiNoteBindingList` from `DeviceData` into `MappingsContainer`
@@ -372,8 +374,7 @@ The `MidiNoteBindingId` is the midi binding identifier from above.
 typedef struct Mapping {
     FrameHeader Header; // CMAI
     int MidiNoteBindingId;
-    // Seems to always be 0x00000000
-    DWORD Unknown1;
+    MappingType Type;
     // Basically what UI Control this mapping is for
     int TraktorControlId;
     MappingSettings Settings;
@@ -477,5 +478,10 @@ enum <DWORD> MappingResolution {
     Default = 0x3D800000,
     Coarse = 0x3E000000,
     Switch = 0x3F000000,
+};
+
+enum <int> MappingType {
+    In = 0,
+    Out = 1,
 };
 ```
